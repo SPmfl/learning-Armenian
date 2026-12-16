@@ -1,8 +1,10 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import { loadCurriculum } from '../lib/content';
-import { buildPool } from '../lib/curriculum';
-import { t } from '../lib/i18n';
+import MainLayout from '../../layouts/MainLayout.astro';
+import { flashcardsActivity } from '../../lib/activities';
+import { loadCurriculum } from '../../lib/content';
+import { buildPool } from '../../lib/curriculum';
+import { t } from '../../lib/i18n';
+import { href } from '../../lib/url';
 
 const { units, lessons } = await loadCurriculum();
 const pool = buildPool(lessons);
@@ -15,8 +17,12 @@ const payload = JSON.stringify({
 }).replace(/</g, '\\u003c');
 ---
 
-<MainLayout title={`${t('practice.title', 'es')} — ${t('app.title', 'es')}`}>
-  <h1 data-i18n="practice.title">{t('practice.title', 'es')}</h1>
+<MainLayout title={`${flashcardsActivity.title.es} — ${t('app.title', 'es')}`}>
+  <p class="eyebrow"><a href={href('/practica')} data-i18n="nav.practice">{t('nav.practice', 'es')}</a></p>
+  <h1>
+    <span data-gloss-lang="es">{flashcardsActivity.title.es}</span>
+    <span data-gloss-lang="en">{flashcardsActivity.title.en}</span>
+  </h1>
 
   <form class="card" id="practice-controls">
     <div class="field">
@@ -67,6 +73,6 @@ const payload = JSON.stringify({
 
   <script type="application/json" id="practice-pool" set:html={payload}></script>
   <script>
-    import '../scripts/practice.ts';
+    import '../../scripts/practice.ts';
   </script>
 </MainLayout>

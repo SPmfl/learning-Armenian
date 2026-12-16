@@ -2,7 +2,7 @@
 
 Aplicación web para aprender **armenio oriental** (la variante de Armenia, con ortografía reformada):
 alfabeto, pronombres, verbos y frases de uso diario, con lecciones guiadas, repaso espaciado y
-práctica libre.
+actividades de práctica.
 
 Es **100 % estática**: se compila a HTML, CSS y JavaScript y se sirve desde cualquier hosting de
 ficheros, sin servidor, sin base de datos y sin cuentas. Todo el progreso vive en el navegador
@@ -42,7 +42,7 @@ npm run dev          # servidor de desarrollo en http://localhost:4321
 Para generar y servir la versión final tal y como se publica:
 
 ```sh
-npm run build        # genera dist/ (26 páginas)
+npm run build        # genera dist/ (27 páginas)
 npm run preview      # sirve dist/ con el servidor de vista previa de Astro
 ```
 
@@ -100,6 +100,7 @@ Responsabilidades de `src/lib/`:
 | `text.ts` | Normalización de texto armenio antes de comparar |
 | `i18n.ts` | Diccionario ES/EN y aplicación sobre el DOM |
 | `url.ts` | `href()`, que prefija las rutas internas con `BASE_URL` |
+| `activities.ts` | Catálogo de actividades de práctica: ruta, título y descripción bilingües |
 | `dom.ts`, `types.ts` | Utilidades de DOM y tipos compartidos |
 
 ## Cómo añadir contenido
@@ -182,6 +183,14 @@ exercises:
 Después del frontmatter, el cuerpo Markdown es la explicación de la lección: encabezados, tablas y
 las negritas que quieras. Se renderiza tal cual debajo de los objetivos.
 
+### Una actividad de práctica
+
+Las actividades de `/practica` viven en el catálogo `src/lib/activities.ts`: añade un objeto a
+`practiceActivities` con `id`, `path` (ruta interna sin `BASE_URL`), `title` y `description`
+bilingües. La página de la actividad es un `.astro` bajo `src/pages/practica/` cuya ruta coincida
+con `path`; el índice la lista automáticamente. El catálogo no usa `astro:content`: las actividades
+son páginas propias, no Markdown.
+
 ## Cómo funciona
 
 - **Astro en modo estático** (`output: 'static'`), sin adaptador y sin renderizado en servidor: todo
@@ -216,7 +225,8 @@ las negritas que quieras. Se renderiza tal cual debajo de los objetivos.
 | `/lecciones/<id>` | Lección: objetivos, vocabulario, explicación y ejercicios |
 | `/unidades/<id>` | Unidad con sus lecciones y su anillo de progreso |
 | `/abecedario` | Las 39 letras agrupadas en vocales, familiares y nuevas, en tarjetas desplegables sin JavaScript |
-| `/practica` | Práctica libre estilo Anki: todo el mazo, por unidad, por etiqueta o solo tus favoritas |
+| `/practica` | Índice de actividades de práctica |
+| `/practica/tarjetas` | Tarjetas estilo Anki: todo el mazo, por unidad, por etiqueta o solo tus favoritas |
 | `/progreso` | Estadísticas, mapa de actividad, cajas del repaso y exportar/importar/reiniciar |
 | `/ajustes` | Tema, idioma y control de los datos locales |
 | `/404` | Página de error propia |

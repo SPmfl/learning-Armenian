@@ -1,0 +1,30 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { practiceActivities } from '../../lib/activities';
+import { t } from '../../lib/i18n';
+import { href } from '../../lib/url';
+---
+
+<MainLayout title={`${t('nav.practice', 'es')} — ${t('app.title', 'es')}`}>
+  <h1 data-i18n="nav.practice">{t('nav.practice', 'es')}</h1>
+  <p data-i18n="practice.lead">{t('practice.lead', 'es')}</p>
+
+  <ul class="list-plain">
+    {
+      practiceActivities.map((activity) => (
+        <li class="card" data-activity-id={activity.id}>
+          <h2>
+            <a href={href(activity.path)}>
+              <span data-gloss-lang="es">{activity.title.es}</span>
+              <span data-gloss-lang="en">{activity.title.en}</span>
+            </a>
+          </h2>
+          <p class="card__meta">
+            <span data-gloss-lang="es">{activity.description.es}</span>
+            <span data-gloss-lang="en">{activity.description.en}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</MainLayout>

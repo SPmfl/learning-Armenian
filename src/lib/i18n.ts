@@ -36,7 +36,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'home.streakDays': '{n} días seguidos',
     'home.noActivity': 'Sin actividad todavía',
     'home.alphabetCard': 'Consulta las 39 letras',
-    'home.practiceCard': 'Repasa con tarjetas',
+    'home.practiceCard': 'Practica con actividades',
 
     'lesson.objectives': 'Objetivos',
     'lesson.vocab': 'Vocabulario',
@@ -79,7 +79,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'exercise.flashcardHint': 'Autoevalúate: ¿te acordabas?',
     'exercise.solved': 'Ya resuelto',
 
-    'practice.title': 'Práctica libre',
+    'practice.lead': 'Elige una actividad para practicar lo que has aprendido.',
     'practice.mode': 'Modo',
     'practice.mode.review': 'Repaso (SRS)',
     'practice.mode.free': 'Sesión libre',
@@ -184,7 +184,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'home.streakDays': '{n}-day streak',
     'home.noActivity': 'No activity yet',
     'home.alphabetCard': 'Browse the 39 letters',
-    'home.practiceCard': 'Review with flashcards',
+    'home.practiceCard': 'Practice with activities',
 
     'lesson.objectives': 'Objectives',
     'lesson.vocab': 'Vocabulary',
@@ -227,7 +227,7 @@ export const ui: Record<Lang, Record<string, string>> = {
     'exercise.flashcardHint': 'Grade yourself: did you remember?',
     'exercise.solved': 'Already solved',
 
-    'practice.title': 'Free practice',
+    'practice.lead': 'Choose an activity to practise what you have learned.',
     'practice.mode': 'Mode',
     'practice.mode.review': 'Review (SRS)',
     'practice.mode.free': 'Free session',
