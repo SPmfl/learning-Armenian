@@ -17,4 +17,14 @@ export const flashcardsActivity: PracticeActivity = {
   },
 };
 
-export const practiceActivities: PracticeActivity[] = [flashcardsActivity];
+export const syllablesActivity: PracticeActivity = {
+  id: 'silabas',
+  path: '/practica/silabas',
+  title: { es: 'Sílabas', en: 'Syllables' },
+  description: {
+    es: 'Lee combinaciones de letras a tu ritmo con un temporizador ajustable.',
+    en: 'Read letter combinations at your own pace with an adjustable timer.',
+  },
+};
+
+export const practiceActivities: PracticeActivity[] = [flashcardsActivity, syllablesActivity];

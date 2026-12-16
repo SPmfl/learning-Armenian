@@ -705,6 +705,30 @@ html[data-lang="en"] [data-gloss-lang="es"] {
   }
 }
 
+/* ---------- lectura de sílabas ---------- */
+
+.syllable-stage {
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  min-height: clamp(240px, 45vh, 480px);
+  margin-top: 1rem;
+}
+
+.syllable-stage__letters {
+  font-family: var(--font-hy);
+  font-size: clamp(4rem, 3rem + 8vw, 9rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.syllable-stage__roman {
+  font-size: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  color: var(--text-muted);
+  margin: 0;
+}
+
 /* ---------- estadísticas ---------- */
 
 .stats-grid {

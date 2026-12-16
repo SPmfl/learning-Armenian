@@ -1,0 +1,64 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { syllablesActivity } from '../../lib/activities';
+import { t } from '../../lib/i18n';
+import {
+  DEFAULT_SYLLABLE_SECONDS,
+  MAX_SYLLABLE_SECONDS,
+  MIN_SYLLABLE_SECONDS,
+} from '../../lib/syllables';
+import { href } from '../../lib/url';
+---
+
+<MainLayout title={`${syllablesActivity.title.es} — ${t('app.title', 'es')}`}>
+  <p class="eyebrow"><a href={href('/practica')} data-i18n="nav.practice">{t('nav.practice', 'es')}</a></p>
+  <h1>
+    <span data-gloss-lang="es">{syllablesActivity.title.es}</span>
+    <span data-gloss-lang="en">{syllablesActivity.title.en}</span>
+  </h1>
+  <p class="card__meta">
+    <span data-gloss-lang="es">{syllablesActivity.description.es}</span>
+    <span data-gloss-lang="en">{syllablesActivity.description.en}</span>
+  </p>
+
+  <div class="card" id="syllable-controls">
+    <div class="field">
+      <label for="syllable-seconds" data-i18n="practice.syllables.seconds">
+        {t('practice.syllables.seconds', 'es')}
+      </label>
+      <input
+        id="syllable-seconds"
+        type="number"
+        min={MIN_SYLLABLE_SECONDS}
+        max={MAX_SYLLABLE_SECONDS}
+        step="0.1"
+        value={DEFAULT_SYLLABLE_SECONDS}
+        inputmode="decimal"
+      />
+    </div>
+    <p>
+      <button
+        class="btn"
+        type="button"
+        id="syllable-pause"
+        data-syllable-pause
+        data-i18n="practice.syllables.pause"
+      >
+        {t('practice.syllables.pause', 'es')}
+      </button>
+    </p>
+  </div>
+
+  <section class="card syllable-stage" id="syllable-stage">
+    <p class="syllable-stage__letters" id="syllable-letters"></p>
+    <p class="syllable-stage__roman" id="syllable-roman"></p>
+  </section>
+
+  <noscript>
+    <p class="notice">Activa JavaScript para practicar la lectura de sílabas.</p>
+  </noscript>
+
+  <script>
+    import '../../scripts/syllables.ts';
+  </script>
+</MainLayout>

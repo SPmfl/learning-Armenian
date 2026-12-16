@@ -103,6 +103,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'practice.finished': 'Sesión terminada',
     'practice.newSession': 'Nueva sesión',
     'practice.summary': '{total} tarjetas · {again} otra vez · {good} bien · {easy} fácil',
+    'practice.syllables.seconds': 'Cambiar cada (segundos)',
+    'practice.syllables.pause': 'Pausar',
+    'practice.syllables.resume': 'Reanudar',
 
     'progress.title': 'Tu progreso',
     'progress.streak': 'Racha',
@@ -251,6 +254,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'practice.finished': 'Session finished',
     'practice.newSession': 'New session',
     'practice.summary': '{total} cards · {again} again · {good} good · {easy} easy',
+    'practice.syllables.seconds': 'Change every (seconds)',
+    'practice.syllables.pause': 'Pause',
+    'practice.syllables.resume': 'Resume',
 
     'progress.title': 'Your progress',
     'progress.streak': 'Streak',

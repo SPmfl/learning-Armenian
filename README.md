@@ -22,6 +22,7 @@ y el vocabulario muestra siempre la glosa en ambos idiomas.
 | Vocabulario | 203 entradas con forma armenia, romanización y glosa ES/EN |
 | Ejercicios | 86 en 6 formatos: opción múltiple, escritura, rellenar huecos, emparejar, ordenar palabras y tarjeta |
 | Repaso | Sistema Leitner de cajas 0-5 con intervalos de 0, 1, 3, 7, 16 y 35 días |
+| Práctica | Tarjetas de vocabulario y lectura de sílabas aleatorias (CV, VC y CVC) con temporizador ajustable entre 0,7 y 10 segundos |
 | Audio | Ninguno: es una decisión de diseño, todo el material es visual y escrito |
 
 ## Requisitos
@@ -42,7 +43,7 @@ npm run dev          # servidor de desarrollo en http://localhost:4321
 Para generar y servir la versión final tal y como se publica:
 
 ```sh
-npm run build        # genera dist/ (27 páginas)
+npm run build        # genera dist/ (28 páginas)
 npm run preview      # sirve dist/ con el servidor de vista previa de Astro
 ```
 
@@ -50,7 +51,7 @@ Antes de dar algo por terminado, la comprobación completa:
 
 ```sh
 npm run check        # tipos y diagnósticos de Astro
-npm test             # 78 pruebas
+npm test             # 90 pruebas
 ```
 
 ## Scripts
@@ -101,6 +102,7 @@ Responsabilidades de `src/lib/`:
 | `i18n.ts` | Diccionario ES/EN y aplicación sobre el DOM |
 | `url.ts` | `href()`, que prefija las rutas internas con `BASE_URL` |
 | `activities.ts` | Catálogo de actividades de práctica: ruta, título y descripción bilingües |
+| `syllables.ts` | Generación aleatoria de sílabas (vocales y consonantes armenias) y ajuste del temporizador |
 | `dom.ts`, `types.ts` | Utilidades de DOM y tipos compartidos |
 
 ## Cómo añadir contenido
@@ -227,6 +229,7 @@ son páginas propias, no Markdown.
 | `/abecedario` | Las 39 letras agrupadas en vocales, familiares y nuevas, en tarjetas desplegables sin JavaScript |
 | `/practica` | Índice de actividades de práctica |
 | `/practica/tarjetas` | Tarjetas estilo Anki: todo el mazo, por unidad, por etiqueta o solo tus favoritas |
+| `/practica/silabas` | Lectura de sílabas armenias aleatorias con transliteración y temporizador ajustable (0,7–10 s) |
 | `/progreso` | Estadísticas, mapa de actividad, cajas del repaso y exportar/importar/reiniciar |
 | `/ajustes` | Tema, idioma y control de los datos locales |
 | `/404` | Página de error propia |
@@ -240,6 +243,7 @@ Todo se guarda en `localStorage`, bajo el origen desde el que abras la web:
 | `hy:progress:v1` | Progreso: lecciones, intentos por ejercicio, tarjetas del repaso y actividad diaria |
 | `hy:theme` | Tema claro u oscuro |
 | `hy:lang` | Idioma de la interfaz (`es` o `en`) |
+| `hy:syllables:seconds` | Intervalo del temporizador de lectura de sílabas, en segundos (0,7–10; por defecto 2) |
 
 El estado es un documento versionado: si la versión no coincide, se empieza de cero en lugar de
 romperse. Cualquier cambio emite el evento `hy:progress-changed`, que es lo que mantiene
@@ -251,10 +255,10 @@ reiniciarlo.
 
 ## Tests
 
-`npm test` ejecuta 78 pruebas de Vitest sobre la lógica pura y sobre el contenido:
+`npm test` ejecuta 90 pruebas de Vitest sobre la lógica pura y sobre el contenido:
 
 - **Lógica**: repaso espaciado, migración y registro del progreso, normalización de texto,
-  romanización, comprobación de respuestas e idioma.
+  romanización, generación y temporización de sílabas, comprobación de respuestas e idioma.
 - **Currículum**: orden, progreso por unidad y desbloqueos.
 - **Integridad del contenido**: valida el frontmatter de todas las lecciones y unidades con los
   mismos esquemas que usa Astro, comprueba la unicidad de los identificadores de ejercicio, revisa el
