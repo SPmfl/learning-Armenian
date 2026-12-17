@@ -25,6 +25,8 @@ const {
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <script is:inline>
       // Aplica tema e idioma antes del primer pintado para evitar destellos.
+      // Solo con JS las reglas móviles ocultan la navegación tras el botón.
+      document.documentElement.classList.add('has-js');
       try {
         var theme = localStorage.getItem('hy:theme') || 'auto';
         var resolved =

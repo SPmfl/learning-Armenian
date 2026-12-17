@@ -209,6 +209,12 @@ son páginas propias, no Markdown.
 - **Bilingüe sin duplicar rutas.** El HTML se sirve en español y el idioma se cambia en el cliente:
   los nodos llevan `data-i18n`, `data-i18n-aria-label` o `data-i18n-title`, y las glosas alternan por
   CSS con `data-gloss-lang`. El atributo `lang` del documento se actualiza con el idioma elegido.
+- **Cabecera adaptable.** Por debajo de `1024px` los enlaces de navegación se recogen en un menú
+  desplegable a pantalla completa que se abre con un botón hamburguesa, se cierra con `Escape`, con
+  el botón de cierre o pulsando fuera y bloquea el desplazamiento del fondo mientras está abierto.
+  Las herramientas de idioma y tema siguen visibles en la cabecera; la racha se oculta por debajo de
+  `480px` y sigue disponible en `/progreso`. Sin JavaScript, los enlaces permanecen visibles en la
+  cabecera como alternativa.
 - **Cero peticiones a terceros.** La fuente armenia (Noto Sans Armenian, autoalojada) y el favicon se
   sirven desde el propio sitio; no hay analítica ni CDNs.
 - **Repaso espaciado tipo Leitner.** Cada tarjeta vive en una caja de 0 a 5 con intervalos de 0, 1, 3,

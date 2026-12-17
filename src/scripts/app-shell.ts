@@ -27,6 +27,137 @@ document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) =
   if (active) link.setAttribute('aria-current', 'page');
 });
 
+/* ---------- navegación móvil ---------- */
+
+const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+const navOverlay = document.querySelector<HTMLElement>('[data-nav-overlay]');
+const navPanel = navOverlay?.querySelector<HTMLElement>('.site-nav');
+
+if (navToggle && navOverlay && navPanel) {
+  const toggle = navToggle;
+  const overlay = navOverlay;
+  const panel = navPanel;
+  const closeButton = overlay.querySelector<HTMLButtonElement>('[data-nav-close]');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const background = [
+    document.querySelector<HTMLElement>('.brand'),
+    document.querySelector<HTMLElement>('.header-tools'),
+    toggle,
+    document.querySelector<HTMLElement>('main'),
+    document.querySelector<HTMLElement>('.site-footer'),
+    document.querySelector<HTMLElement>('.skip-link'),
+  ].filter((el): el is HTMLElement => el !== null);
+  let menuOpen = false;
+
+  function paintMenuLabels(): void {
+    toggle.setAttribute(
+      'aria-label',
+      t(menuOpen ? 'nav.menu.close' : 'nav.menu.open', getLang()),
+    );
+    if (menuOpen) panel.setAttribute('aria-label', t('nav.menu.label', getLang()));
+  }
+
+  function setMenuOpen(open: boolean, { restoreFocus = true } = {}): void {
+    if (open && desktop.matches) return;
+    if (open === menuOpen) return;
+    menuOpen = open;
+
+    if (open) {
+      overlay.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      root.classList.add('nav-open');
+      overlay.inert = false;
+      panel.setAttribute('role', 'dialog');
+      panel.setAttribute('aria-modal', 'true');
+      paintMenuLabels();
+      background.forEach((el) => {
+        el.inert = true;
+      });
+      requestAnimationFrame(() => {
+        if (!menuOpen) return;
+        const target =
+          panel.querySelector<HTMLAnchorElement>('a[aria-current="page"]') ??
+          panel.querySelector<HTMLAnchorElement>('a');
+        target?.focus();
+      });
+    } else {
+      overlay.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      root.classList.remove('nav-open');
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-modal');
+      paintMenuLabels();
+      background.forEach((el) => {
+        el.inert = false;
+      });
+      overlay.inert = !desktop.matches;
+      if (restoreFocus) toggle.focus();
+    }
+  }
+
+  function panelFocusables(): HTMLElement[] {
+    return Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+  }
+
+  toggle.addEventListener('click', () => {
+    setMenuOpen(!menuOpen);
+  });
+
+  closeButton?.addEventListener('click', () => {
+    setMenuOpen(false);
+  });
+
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) setMenuOpen(false);
+  });
+
+  panel.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setMenuOpen(false, { restoreFocus: false });
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!menuOpen) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenuOpen(false);
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusables = panelFocusables();
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+
+    if (event.shiftKey && (active === first || !panel.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  desktop.addEventListener('change', () => {
+    setMenuOpen(false, { restoreFocus: false });
+    overlay.inert = !desktop.matches;
+  });
+
+  window.addEventListener('hy:lang-changed', paintMenuLabels);
+
+  overlay.inert = !desktop.matches;
+  paintMenuLabels();
+}
+
 const store = createStore();
 
 /* ---------- tema ---------- */

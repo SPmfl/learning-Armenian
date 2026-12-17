@@ -23,6 +23,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'nav.progress': 'Progreso',
     'nav.settings': 'Ajustes',
     'nav.skip': 'Saltar al contenido',
+    'nav.menu.open': 'Abrir menú',
+    'nav.menu.close': 'Cerrar menú',
+    'nav.menu.label': 'Menú de navegación',
 
     'footer.disclaimer':
       'Contenido en armenio oriental (ortografía reformada). Progreso guardado solo en este navegador.',
@@ -174,6 +177,9 @@ export const ui: Record<Lang, Record<string, string>> = {
     'nav.progress': 'Progress',
     'nav.settings': 'Settings',
     'nav.skip': 'Skip to content',
+    'nav.menu.open': 'Open menu',
+    'nav.menu.close': 'Close menu',
+    'nav.menu.label': 'Navigation menu',
 
     'footer.disclaimer':
       'Eastern Armenian content (reformed orthography). Progress is stored only in this browser.',
